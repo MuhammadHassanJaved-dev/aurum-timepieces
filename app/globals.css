@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e4c46a;
+  --gold-dark: #8a6318;
+  --obsidian: #050505;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body {
+  background-color: #050505;
+  color: #fff;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 2px; }
+::selection { background: rgba(201,168,76,0.25); color: #fff; }
+canvas { display: block; }
+
+.gold-text {
+  background: linear-gradient(135deg, #c9a84c, #e4c46a, #a07820);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.15);
+}
+
+.gold-border {
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #c9a84c, #e4c46a, #c9a84c);
+  color: #050505;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.gold-btn:hover { opacity: 0.88; }
+
+.outline-btn {
+  border: 1px solid rgba(201,168,76,0.35);
+  color: #c9a84c;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.outline-btn:hover {
+  background: #c9a84c;
+  color: #050505;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+.animate-spin-slow-rev { animation: spin-slow 18s linear infinite reverse; }
+
+input::placeholder { color: rgba(255,255,255,0.3); }
+input:focus { outline: none; }
